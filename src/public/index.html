@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Website Monitor</h1>
+    <div class="topbar-actions">
+      <button id="btn-refresh" class="btn btn-outline">刷新</button>
+      <button id="btn-add" class="btn btn-primary">+ 添加网站</button>
+    </div>
+  </header>
+
+  <div class="stats" id="stats">
+    <div class="stat-card">
+      <div class="stat-value" id="stat-total">-</div>
+      <div class="stat-label">总计</div>
+    </div>
+    <div class="stat-card stat-up">
+      <div class="stat-value" id="stat-up">-</div>
+      <div class="stat-label">正常</div>
+    </div>
+    <div class="stat-card stat-down">
+      <div class="stat-value" id="stat-down">-</div>
+      <div class="stat-label">故障</div>
+    </div>
+    <div class="stat-card stat-error">
+      <div class="stat-value" id="stat-error">-</div>
+      <div class="stat-label">错误</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value stat-small" id="stat-last-probe">-</div>
+      <div class="stat-label">最近探测</div>
+    </div>
+  </div>
+
+  <main class="content">
+    <table class="site-table" id="site-table">
+      <thead>
+        <tr>
+          <th>名称</th>
+          <th>URL</th>
+          <th>状态</th>
+          <th>响应</th>
+          <th>截图</th>
+          <th>最近探测</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="site-tbody"></tbody>
+    </table>
+    <div class="empty-state" id="empty-state" style="display:none">
+      <p>还没有添加任何网站</p>
+      <p>点击右上角"添加网站"开始监控</p>
+    </div>
+  </main>
+
+  <!-- 添加/编辑模态框 -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none">
+    <div class="modal" role="dialog">
+      <h2 id="modal-title">添加网站</h2>
+      <form id="modal-form">
+        <input type="hidden" id="form-id">
+        <div class="form-group">
+          <label for="form-name">名称</label>
+          <input type="text" id="form-name" placeholder="例如: 百度" required>
+        </div>
+        <div class="form-group">
+          <label for="form-url">URL</label>
+          <input type="url" id="form-url" placeholder="https://www.baidu.com" required>
+        </div>
+        <div class="form-group">
+          <label for="form-interval">探测间隔 (秒)</label>
+          <select id="form-interval">
+            <option value="60">1 分钟</option>
+            <option value="300" selected>5 分钟</option>
+            <option value="600">10 分钟</option>
+            <option value="1800">30 分钟</option>
+            <option value="3600">1 小时</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="form-active" checked> 启用
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="btn-cancel">取消</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 截图 Lightbox -->
+  <div class="lightbox" id="lightbox" style="display:none">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <img id="lightbox-img" src="" alt="截图预览">
+  </div>
+
+  <!-- 详情侧边栏 -->
+  <div class="detail-panel" id="detail-panel" style="display:none">
+    <div class="detail-header">
+      <h2 id="detail-name">-</h2>
+      <button class="btn btn-sm" id="detail-close">关闭</button>
+    </div>
+    <div class="detail-body" id="detail-body">
+      <div class="chart-container">
+        <canvas id="chart-canvas"></canvas>
+      </div>
+      <div class="chart-hint">点击曲线上的数据点可查看对应时刻的截图</div>
+      <div id="detail-table"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

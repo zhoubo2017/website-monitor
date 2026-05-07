@@ -1,0 +1,17 @@
+{
+  "name": "website-monitor",
+  "version": "1.0.0",
+  "description": "网站存活探测与截图取证服务",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.0",
+    "node-cron": "^3.0.3",
+    "puppeteer": "^20.9.0",
+    "sharp": "^0.32.6"
+  }
+}
